@@ -102,7 +102,7 @@ test('Kimia power needs a full meter, clears bumpers, then wears off; scenery is
   r.objs = [wall(100), wall(115), wall(260)]; r.oi = 0; r.ramps = []; r.patches = []; r.coinsList = []; Object.assign(r, { x, s: 85, y: T.height(x, 85) + r.r, vs: 25, vx: 0, vy: 0, meter: 1 });
   assert.equal(useKimia(r), true); assert.equal(r.meter, 0); assert.equal(useKimia(r), false); assert.ok(r.objs[0].broken); for (let i = 0; i < 240; i++) step(r); assert.ok(r.objs[1].broken); assert.ok(r.kimia > 0); for (let i = 0; i < 100; i++) step(r); assert.equal(r.kimia, 0); assert.ok(!r.objs[2].broken);
   WORLDS.forEach((w, i) => { const t = terrain(i); assert.ok(t.landmarks.length >= 6); for (const q of t.landmarks) { assert.ok(Math.abs(q.d) - q.width / 2 >= 16.9); assert.ok(q.s < w.length); } });
-  assert.equal(new Set(WORLDS.flatMap((w) => w.landmarks)).size, 8);
+  WORLDS.forEach((_, i) => assert.equal(new Set(terrain(i).landmarks.map((q) => q.name)).size, 11, 'every slope shows all the scenery'));
 });
 test('three goals: finishing one pays once and brings a new one', () => {
   const s = eco.newSave(); assert.equal(s.goals.length, 3);

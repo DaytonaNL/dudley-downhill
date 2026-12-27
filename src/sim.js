@@ -45,14 +45,16 @@ export function terrain(worldIndex) {
   const center = (s) => w.curve * smooth((s - 60) / 120) * (Math.sin(s / 95 + p3) * 0.7 + Math.sin(s / 47 + p1) * 0.3);
   // Picture scenery: beside the path, on the side the path bends away from, so it comes into view head-on.
   // The hillside is levelled there (well outside the path) to give it a place to stand.
-  const landmarks = [], count = Math.round(w.length / 150), gapS = (w.length - 190) / count;
+  const landmarks = [], count = Math.round(w.length / 109), gapS = (w.length - 190) / count;
   for (let i = 0, side = 1; i < count; i++) {
     const name = w.landmarks[i % w.landmarks.length], m = LANDMARKS[name], at = 118 + i * gapS, turn = center(at) - center(at - 90);
     side = Math.abs(turn) > 5 ? -Math.sign(turn) : -side;
     const width = m.h * m.ratio, d = side * ((name === 'kimia' ? 17 : 19.5) + width / 2);
     landmarks.push({ name, s: at, side, d, x: center(at) + d, width, h: m.h });
   }
-  const terrace = (d, s) => { for (const q of landmarks) if (s > q.s - 62 && s < q.s + 26 && d * q.side > 0) return smooth((s - q.s + 62) / 22) * smooth((q.s + 26 - s) / 18); return 0; };
+  // Looked up thousands of times a second, so each 10 m of slope knows its own terraces
+  const near = Array.from({ length: Math.ceil(n / 10) }, (_, k) => { const a = from + k * 10; return landmarks.filter((q) => a + 10 > q.s - 62 && a < q.s + 26); });
+  const terrace = (d, s) => { for (const q of near[Math.floor((s - from) / 10)] || []) if (s > q.s - 62 && s < q.s + 26 && d * q.side > 0) return smooth((s - q.s + 62) / 22) * smooth((q.s + 26 - s) / 18); return 0; };
   const height = (x, s) => {
     const d = x - center(s), ad = Math.abs(d);
     let h = profile(s);

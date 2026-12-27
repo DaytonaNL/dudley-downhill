@@ -11,7 +11,10 @@ import towerPic from './scenery/tower.webp';
 import theatrePic from './scenery/theatre.webp';
 import flatsPic from './scenery/flats.webp';
 import skylinePic from './scenery/skyline.webp';
-const PICS = { kimia: kimiaPic, cow: cowPic, horse: horsePic, mona: monaPic, tower: towerPic, theatre: theatrePic, flats: flatsPic, skyline: skylinePic };
+import glassPic from './scenery/glass.webp';
+import bridgePic from './scenery/bridge.webp';
+import stadiumPic from './scenery/stadium.webp';
+const PICS = { kimia: kimiaPic, cow: cowPic, horse: horsePic, mona: monaPic, tower: towerPic, theatre: theatrePic, flats: flatsPic, skyline: skylinePic, glass: glassPic, bridge: bridgePic, stadium: stadiumPic };
 
 const AHEAD = 270, BEHIND = 24, CHUNK = 40, ROWS = 16;
 const COLS = [-95, -70, -52, -40, -32, -26, -21, -17, -14.5, -12.8, -12, -10, -8, -6, -4.5, -3, -1.5, 0, 1.5, 3, 4.5, 6, 8, 10, 12, 12.8, 14.5, 17, 21, 26, 32, 40, 52, 70, 95];

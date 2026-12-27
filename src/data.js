@@ -85,7 +85,7 @@ export const WORLDS = [
     person: 'hiker', easy: ['crate', 'hay', 'fence', 'sign', 'beehive', 'barrel'], mid: ['sapling', 'scarecrow', 'crate', 'cairn'], big: ['cairn', 'shed', 'windmill'],
     sky: [0x4fb6f2, 0xd8f3ff], fog: 0xcdeeff, ground: 0x7ccb4b, ground2: 0x6abb41, path: 0xe9cf8d, path2: 0xdfc079,
     hill: [0x8fd3a0, 0x79c3b0], sun: 0xfff2d0, decor: ['roundtree', 'bush', 'flower'], patch: 0x8a5e3b,
-    landmarks: ['kimia', 'cow', 'tower', 'horse', 'mona', 'flats', 'theatre'],
+    landmarks: ['kimia', 'bridge', 'cow', 'stadium', 'tower', 'horse', 'glass', 'mona', 'flats', 'theatre', 'skyline'],
   },
   {
     id: 'copper', name: 'Copper Canyon', length: 1800, seed: 29, coinMul: 2.4, drag: 1.12,
@@ -93,7 +93,7 @@ export const WORLDS = [
     person: 'tourist', easy: ['pot', 'crate', 'barrel', 'fence'], mid: ['cactus', 'pot', 'minecart', 'hoodoo'], big: ['hoodoo', 'wagon', 'saloon', 'tower'],
     sky: [0x7ccfe6, 0xffe3bd], fog: 0xffdcb4, ground: 0xe08a4c, ground2: 0xd27a40, path: 0xf9d49a, path2: 0xf0c384,
     hill: [0xe09a6d, 0xcb7f6a], sun: 0xffe2b8, decor: ['mesa', 'scrub', 'pebble'], patch: 0xb0552f,
-    landmarks: ['kimia', 'horse', 'mona', 'theatre', 'cow', 'tower'],
+    landmarks: ['kimia', 'stadium', 'horse', 'bridge', 'mona', 'glass', 'tower', 'theatre', 'cow', 'skyline', 'flats'],
   },
   {
     id: 'frost', name: 'Frostbite Pass', length: 2400, seed: 47, coinMul: 5.5, drag: 1.2,
@@ -101,7 +101,7 @@ export const WORLDS = [
     person: 'skier', easy: ['sled', 'skirack', 'fence', 'snowman'], mid: ['snowman', 'pine', 'sled'], big: ['ice', 'pine', 'igloo', 'cabin'],
     sky: [0x5a8fe0, 0xe6f1ff], fog: 0xdbe9ff, ground: 0xf3f8ff, ground2: 0xdfeafa, path: 0xb5d3f2, path2: 0xa6c8ec,
     hill: [0xb4c9ec, 0x9db3e0], sun: 0xfff6ea, decor: ['snowtree', 'snowbush', 'pebble'], patch: 0x93a9c6,
-    landmarks: ['kimia', 'mona', 'flats', 'horse', 'tower', 'cow', 'skyline'], weather: { color: 0xffffff, size: 0.24, fall: 5 },
+    landmarks: ['kimia', 'glass', 'mona', 'bridge', 'flats', 'horse', 'stadium', 'tower', 'cow', 'skyline', 'theatre'], weather: { color: 0xffffff, size: 0.24, fall: 5 },
   },
   // hard: 0..1, more bumpers and tighter gates. extra: patterns that only show up on the later slopes.
   {
@@ -110,7 +110,7 @@ export const WORLDS = [
     person: 'shopper', easy: ['mailbox', 'bike', 'flowercart'], mid: ['lamppost', 'stall', 'column'], big: ['van', 'kiosk', 'tram'],
     sky: [0x6aa8e8, 0xffe9c9], fog: 0xffdfc0, ground: 0x8fbf5a, ground2: 0x81b04e, path: 0xd9a48c, path2: 0xcc937b,
     hill: [0xa9b98a, 0x9aa6b0], sun: 0xffe6c0, decor: ['house', 'planter', 'bush'], patch: 0x7a6a5c,
-    landmarks: ['kimia', 'tower', 'flats', 'cow', 'theatre', 'horse', 'mona', 'skyline'],
+    landmarks: ['kimia', 'tower', 'bridge', 'flats', 'cow', 'stadium', 'theatre', 'horse', 'glass', 'mona', 'skyline'],
   },
   {
     id: 'neon', name: 'Neon Heights', length: 3200, seed: 82, coinMul: 48, drag: 1.2, hard: 0.55, extra: ['sliders', 'chicane'],
@@ -118,7 +118,7 @@ export const WORLDS = [
     person: 'raver', easy: ['cone', 'bin', 'scooter'], mid: ['vending', 'neonsign', 'cone'], big: ['taxi', 'foodtruck', 'billboard'],
     sky: [0x1c1a52, 0xc9b8ff], fog: 0x7a57b8, ground: 0x4b3f8a, ground2: 0x43387d, path: 0x8f86c9, path2: 0x8278bd,
     hill: [0x4a3a94, 0x5d459f], sun: 0xe6d8ff, decor: ['block', 'glowpost', 'planter'], patch: 0x2f2a55, night: true,
-    landmarks: ['kimia', 'skyline', 'theatre', 'mona', 'flats', 'tower', 'skyline', 'horse', 'cow'],
+    landmarks: ['kimia', 'skyline', 'glass', 'mona', 'stadium', 'bridge', 'flats', 'tower', 'theatre', 'horse', 'cow'],
   },
   {
     id: 'candy', name: 'Candy Cliffs', length: 3500, seed: 95, coinMul: 105, drag: 1.14, hard: 0.65, extra: ['sliders', 'chicane', 'sliders'],
@@ -126,7 +126,7 @@ export const WORLDS = [
     person: 'baker', easy: ['lollipop', 'gumdrop', 'candycane'], mid: ['cupcake', 'donut', 'gumball'], big: ['cake', 'gingerhouse', 'icecream'],
     sky: [0x7fc8ff, 0xffe3f2], fog: 0xffd3ea, ground: 0xa8e6c4, ground2: 0x98dcb6, path: 0xffeef6, path2: 0xffdcec,
     hill: [0xffb8d8, 0xd3b8f5], sun: 0xfff2ea, decor: ['candytree', 'gumbush', 'sprinkles'], patch: 0x8a4f35,
-    landmarks: ['kimia', 'mona', 'cow', 'theatre', 'horse', 'flats', 'tower', 'skyline'], weather: { color: 0xff9cc8, size: 0.16, fall: 3 },
+    landmarks: ['kimia', 'mona', 'stadium', 'cow', 'bridge', 'theatre', 'horse', 'glass', 'tower', 'flats', 'skyline'], weather: { color: 0xff9cc8, size: 0.16, fall: 3 },
   },
   {
     id: 'ember', name: 'Ember Peak', length: 3800, seed: 118, coinMul: 220, drag: 1.17, hard: 0.9, extra: ['sliders', 'chicane', 'sliders', 'chicane'],
@@ -134,7 +134,7 @@ export const WORLDS = [
     person: 'explorer', easy: ['brazier', 'totem', 'obsidian'], mid: ['crystal', 'idol', 'dragonegg'], big: ['golem', 'gateway', 'temple'],
     sky: [0x5a2a4a, 0xffc9a0], fog: 0xe08a62, ground: 0x6f5260, ground2: 0x644855, path: 0xc9a08f, path2: 0xbc9180,
     hill: [0x7a4458, 0x8f5560], sun: 0xffd0a0, decor: ['deadtree', 'lavarock', 'pebble'], patch: 0xff6a1f, lava: true,
-    landmarks: ['kimia', 'horse', 'tower', 'mona', 'skyline', 'cow', 'theatre', 'flats'], weather: { color: 0xffb03f, size: 0.2, fall: -4 },
+    landmarks: ['kimia', 'horse', 'bridge', 'tower', 'stadium', 'mona', 'skyline', 'cow', 'glass', 'theatre', 'flats'], weather: { color: 0xffb03f, size: 0.2, fall: -4 },
   },
 ];
 
@@ -143,6 +143,7 @@ export const WORLDS = [
 export const LANDMARKS = {
   kimia: { h: 9, ratio: 2.424 }, cow: { h: 14, ratio: 0.813 }, horse: { h: 14, ratio: 0.943 }, mona: { h: 18, ratio: 0.689 },
   tower: { h: 46, ratio: 0.401 }, theatre: { h: 19, ratio: 2.192 }, flats: { h: 23, ratio: 2.099 }, skyline: { h: 34, ratio: 1.994 },
+  glass: { h: 19, ratio: 3.103 }, bridge: { h: 30, ratio: 0.855 }, stadium: { h: 28, ratio: 2.169 },
 };
 
 export const MAX_LEVEL = 60;
