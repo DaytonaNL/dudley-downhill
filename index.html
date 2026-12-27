@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dudley Downhill</title>
+<meta name="claude:search" content="Dudley Downhill is an ad-free 3D arcade game for phones. Pull back a slingshot, roll a little boulder down a long slope, steer left and right, smash crates and trees, collect coins and buy upgrades. Seven slopes from green hills to a volcano, small goals and a golden Kimia power. A launch, roll, smash and upgrade game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#4fb6f2">
+<meta name="description" content="Launch a little boulder, smash everything, upgrade, repeat. No ads, no waiting.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dudley">
+<!--pwa-->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<!--/pwa-->
+  <script type="module" crossorigin src="./assets/index-UA7KDsdj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B4eokNlv.css">
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas>
+<div id="pops" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div class="hudtext"><b id="hDist">0 m</b><span><i class="coin"></i><b id="hCoins">0</b></span></div>
+  <button id="pauseBtn" class="round" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+<div id="kimia" hidden><b>Kimia<br>power</b></div>
+<div id="goalMsg" role="status"></div>
+<div id="combo" aria-hidden="true"></div>
+<div id="hint" hidden></div>
+
+<section id="menu">
+  <header>
+    <div class="pill" id="coinPill"><i class="coin"></i><b id="mCoins">0</b></div>
+    <button id="keepBtn" class="pill" hidden>Save code</button>
+    <div class="right">
+      <button id="skinsBtn" class="round" aria-label="Rock skins"><svg viewBox="0 0 24 24"><path d="M9 4l-6 3 2 5 2-1v9h10v-9l2 1 2-5-6-3c-1 2-5 2-6 0z"/></svg></button>
+      <button id="setBtn" class="round" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+    </div>
+  </header>
+  <div id="worldBar">
+    <button id="prevW" class="arrow" aria-label="Previous slope"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><h1 id="wName"></h1><div class="track"><i id="wBest"></i></div><p id="wInfo"></p></div>
+    <button id="nextW" class="arrow" aria-label="Next slope"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="sheet">
+    <button id="goals" aria-label="Your three goals"></button>
+    <div id="ups"></div>
+    <button id="launchBtn" class="big">Launch</button>
+  </div>
+</section>
+
+<a id="moved" hidden target="_blank" rel="noopener"></a>
+<div id="modal" hidden><div id="card" role="dialog" aria-modal="true"></div></div>
+</body>
+</html>
